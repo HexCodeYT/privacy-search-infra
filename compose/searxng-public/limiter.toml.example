@@ -1,0 +1,10 @@
+[botdetection.ip_limit]
+filter_link_local = false
+link_token = true
+
+[botdetection.ip_lists]
+pass_ip = [
+  "127.0.0.1",
+  "::1",
+  "10.0.0.0/24"
+]
