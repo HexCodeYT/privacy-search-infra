@@ -1,64 +1,134 @@
-# Public Search Stack
+# Public Privacy-First Search Infrastructure
 
-A production-oriented, privacy-focused metasearch deployment built with SearXNG, Caddy, Unbound DNS, Docker, and hardened Linux networking controls.
+Production-style self-hosted infrastructure stack focused on:
 
-This project documents the architecture, deployment strategy, monitoring stack, and security considerations behind operating a publicly accessible self-hosted search platform.
+- privacy-first search
+- network isolation
+- reverse proxy security
+- DNS control
+- monitoring and alerting
+- containerized deployment
+- infrastructure documentation
 
 ---
 
-## Core Components
+## Stack Overview
+
+Core technologies:
 
 - SearXNG
-- Caddy reverse proxy
-- Unbound recursive DNS
-- Docker isolated bridge networking
-- Valkey rate limiting backend
-- iptables firewall controls
-- Telegram health alerting
-- HTTPS with automatic ACME certificate management
+- Caddy
+- Docker
+- Valkey
+- Unbound DNS
+- WireGuard
+- iptables
+- Telegram alerting
 
 ---
 
-## Architecture Goals
+## Features
 
-- Privacy-first search access
-- Minimal logging exposure
-- Segregated public/private services
-- Hardened network boundaries
-- Lightweight infrastructure footprint
-- Automated monitoring and recovery visibility
+### Public SearXNG Instance
 
----
+Self-hosted metasearch engine with:
 
-## Infrastructure Highlights
-
-- Dedicated Docker bridge networks
-- Reverse proxy TLS termination
-- Public and private search instance separation
-- DNS resolution through self-hosted Unbound
-- Health monitoring with Telegram alerting
-- Persistent firewall policy management
-- Containerized deployment model
+- privacy-focused architecture
+- no third-party analytics
+- isolated Docker networking
+- internal DNS routing
+- rate limiting
+- HTTPS reverse proxying
 
 ---
 
-## Documentation
+### Network Segmentation
 
-| Document | Description |
+Custom Docker bridge networks are used to isolate workloads.
+
+Examples:
+
+- br-searxng
+- br-sxpub
+
+Services are bound internally where possible and exposed only through Caddy.
+
+---
+
+### DNS Infrastructure
+
+Unbound operates as the recursive resolver for:
+
+- localhost
+- WireGuard clients
+- Docker bridge networks
+
+This allows controlled internal DNS resolution without relying directly on external resolvers.
+
+---
+
+### Monitoring
+
+Healthcheck scripts validate:
+
+- container availability
+- HTTPS routing
+- Docker health
+- memory availability
+- disk usage
+
+Telegram alerting is used for operational notifications.
+
+---
+
+## Infrastructure Components
+
+| Component | Purpose |
 |---|---|
-| docs/architecture.md | High-level infrastructure architecture |
-| docs/searxng.md | SearXNG deployment and tuning |
-| docs/caddy.md | Reverse proxy and TLS setup |
-| docs/unbound.md | Recursive DNS integration |
-| docs/firewall.md | iptables policy design |
-| docs/monitoring.md | Healthcheck and alerting |
-| docs/incident-response.md | Failure handling and operational recovery |
+| SearXNG | Privacy-focused search |
+| Caddy | Reverse proxy + TLS |
+| Valkey | Rate limiter backend |
+| Unbound | Recursive DNS |
+| WireGuard | Secure remote administration |
+| iptables | Firewall enforcement |
+
+---
+
+## Repository Structure
+
+```text
+compose/      -> container stacks
+docs/         -> infrastructure documentation
+scripts/      -> operational tooling
+screenshots/  -> deployment screenshots
+```
 
 ---
 
 ## Security Notes
 
-Sensitive values, infrastructure identifiers, tokens, secrets, and internal topology details have been intentionally excluded or sanitized from this repository.
+This repository contains sanitized infrastructure examples only.
 
-This repository is intended to document deployment patterns and operational concepts rather than provide a copy-paste production environment.
+Secrets, production credentials, certificates, and sensitive internal data are excluded.
 
+---
+
+## Documentation
+
+- architecture.md
+- firewall.md
+- monitoring.md
+- searxng.md
+- unbound.md
+- caddy.md
+- incident-response.md
+
+---
+
+## Architecture
+
+See:
+
+```
+docs/architecture-diagram.txt
+```
