@@ -1,0 +1,26 @@
+Internet
+   │
+   ▼
+Cloudflare DNS
+   │
+   ▼
+Caddy Reverse Proxy
+   │
+   ├── git.hexcode.au ─────► Forgejo
+   │
+   ├── search.hexcode.au ─► Private SearXNG
+   │
+   └── search-public.hexcode.au ─► Public SearXNG
+                                      │
+                                      ├── Valkey
+                                      └── Unbound DNS
+
+WireGuard VPN
+   │
+   ▼
+Internal Administrative Access
+
+Telegram Alerts
+   ▲
+   │
+Healthcheck Scripts
