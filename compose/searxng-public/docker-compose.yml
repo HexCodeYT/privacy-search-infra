@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+
+  searxng-public:
+
+    image: searxng/searxng:latest
+
+    container_name: searxng-public
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8081:8080"
+
+    environment:
+      - SEARXNG_BASE_URL=https://search.example.com
+
+    volumes:
+      - ./searxng:/etc/searxng
+
+    depends_on:
+      - valkey-public
+
+    dns:
+      - 172.31.0.1
+
+    networks:
+      searxng_public_net:
+        ipv4_address: 172.31.0.10
+
+  valkey-public:
+
+    image: valkey/valkey:latest
+
+    container_name: searxng-public-valkey
+
+    restart: unless-stopped
+
+    command: valkey-server --save "" --appendonly no
+
+    networks:
+      searxng_public_net:
+        ipv4_address: 172.31.0.11
+
+networks:
+
+  searxng_public_net:
+
+    driver: bridge
+
+    driver_opts:
+      com.docker.network.bridge.name: br-sxpub
+
+    ipam:
+      config:
+        - subnet: 172.31.0.0/24
+          gateway: 172.31.0.1
